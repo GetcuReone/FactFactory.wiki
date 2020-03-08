@@ -1,3 +1,32 @@
 # Welcome to the FactFactory wiki
 
-Welcome to my Factory of Facts project.
+Welcome to my Factory of Facts project. In this project, I realized my vision of a fact factory.
+
+## Basic concepts
+
+### Fact
+
+Some information about something.
+The factory cannot alter the facts in any way. She can only manipulate them.
+
+### Rule
+
+A rule is a set of instructions that can calculate a fact.
+A rule may use one or more existing facts for calculation or not use them at all.
+
+### Fact factrory
+
+In the framework of the current project, a fact factory is a machine that can receive other facts based on certain facts.
+In fact, a factory cannot somehow alter or create facts. She only controls their mixing.
+If we reduce the capabilities of the factory to simple actions, then it can:
+
+- Find out if you can calculate the fact by the rule
+- Perform fact calculation through the rule;
+- Extract computed fact from rule;
+- Return requested facts.
+
+Using these 4 simple steps as a basis, I was able to implement a machine that can calculate a fact for you or say what facts are not enough to calculate it.
+
+I would also like to note that this project is only one of GetcuReone projects.
+
+## Related
