@@ -1,1 +1,1 @@
-Welcome to the FactFactory wiki!
+# Welcome to the FactFactory wiki
