@@ -30,3 +30,7 @@ Using these 4 simple steps as a basis, I was able to implement a machine that ca
 I would also like to note that this project is only one of GetcuReone projects.
 
 ## Related
+
+- [Fact factory][factory]
+
+[factory]: Fact-Factory.md "Fact Factory"
