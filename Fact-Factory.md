@@ -73,6 +73,150 @@ Everything is pretty simple here. The factory has only 4 exceptions.
 
 **[InvalidDeriveOperationException][error_derive_factory]**. The error was created specifically for the *Derive* method. It contains detailed information about the error that occurs when the method works.
 
+## How to use the fact factory
+
+How to use a fact factory will be easiest to show with an example.
+
+Let's imagine that we have a movie service. Let's imagine that we have a movie service. In our case, we will work only with 3 databases:
+
+- users DB;
+
+- Movies DB;
+
+- Discounts DB.
+
+Let's get started with an example.
+
+### Project creation
+
+There is nothing special here. You can create any project. I will create a test project for simplicity and give it the name of it [MovieServiceExample][example_project].
+
+After that, we need to add a link to our library. You can add it as a NuGet package or download and compile the code.
+
+### Environment preparation
+
+Now that we have a project, let's create our service in it (of course, not all, but only a small part). The first thing we need to do is add entities users, movies and discounts.
+
+~~~ c#
+public class User
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; }
+
+    public string Email { get; set; }
+}
+
+public class Movie
+{
+    public int Id { get; set; }
+
+    public string Name { get; set; }
+
+    public int Cost { get; set; }
+}
+
+public class Discount
+{
+    public int Id { get; set; }
+
+    public int UserId { get; set; }
+
+    public int MovieId { get; set; }
+
+    public int MovieDiscount { get; set; }
+}
+~~~
+
+Let's create our database semblance.
+
+~~~ c#
+List<User> UserDB = new List<User>
+        {
+            new User { Id = 1, Email = "john_cornero@example.com", Name = "John Cornero"},
+            new User { Id = 2, Email = "liza_famez@example.com", Name = "Liza Famez"},
+            new User { Id = 3, Email = "judy_gonzalez@example.com", Name = "Judy Gonzalez"},
+        };
+
+List<Movie> MovieDB = new List<Movie>
+        {
+            new Movie { Id = 1, Name = "My Hero Academia: Heroes Rising", Price = 11, },
+            new Movie { Id = 2, Name = "Bad Boys for Life", Price = 12, },
+            new Movie { Id = 3, Name = "Bloodshot", Price = 13, },
+        };
+
+List<Discount> DiscountDB = new List<Discount>
+        {
+            new Discount { Id = 1, MovieDiscount = 5, MovieId = 1, UserId = 3 },
+            new Discount { Id = 2, MovieDiscount = 4, MovieId = 2, UserId = 2 },
+            new Discount { Id = 3, MovieDiscount = 3, MovieId = 3, UserId = 1 },
+        };
+~~~
+
+Excellent. Our databases are ready. Now let's move on to preparing the fact factory itself. As an implementation, let's take the [default factory][factory], which is already in the library. The first thing we need to do is create the facts that we need. In the [default factory][factory], they should all inherit from the [base class][b_fact] defined in the library. For ease of perception, I will add the word fact to the classes describing the fact.
+
+~~~ c#
+/// <summary>
+/// Fact stores user information
+/// </summary>
+public class UserFact : FactBase<User>
+{
+    public UserFact(User value) : base(value)
+    {
+    }
+}
+
+/// <summary>
+/// Fact stores user email information
+/// </summary>
+public class UserEmailFact : FactBase<string>
+{
+    public UserEmailFact(string value) : base(value)
+    {
+    }
+}
+
+/// <summary>
+/// The fact stores information about the size of the discount
+/// </summary>
+public class MovieDiscountFact : FactBase<int>
+{
+    public MovieDiscountFact(int value) : base(value)
+    {
+    }
+}
+
+/// <summary>
+/// Fact stores movie id information
+/// </summary>
+public class MovieIdFact : FactBase<int>
+{
+    public MovieIdFact(int value) : base(value)
+    {
+    }
+}
+
+/// <summary>
+/// The fact stores information about the movie
+/// </summary>
+public class MovieFact : FactBase<Movie>
+{
+    public MovieFact(Movie value) : base(value)
+    {
+    }
+}
+
+/// <summary>
+/// The fact stores information about the cost of buying a movie for the user
+/// </summary>
+public class MoviePurchasePriceFact : FactBase<int>
+{
+    public MoviePurchasePriceFact(int value) : base(value)
+    {
+    }
+}
+~~~
+
 [i_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFactFactory.cs "IFactFactory"
 [i_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFact.cs "IFact"
 [b_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactoryBase.cs "FactFactoryBase"
@@ -81,3 +225,6 @@ Everything is pretty simple here. The factory has only 4 exceptions.
 [b_rules]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Entities/FactRuleCollectionBase.cs "FactRuleCollectionBase"
 [error_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Exceptions/FactFactoryException.cs "FactFactoryException"
 [error_derive_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Exceptions/InvalidDeriveOperationException.cs "InvalidDeriveOperationException"
+[example_project]: https://github.com/GetcuReone/FactFactory/tree/master/FactFactory/MovieServiceExample "MovieServiceExample"
+[factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactory.cs "FactFactory"
+[b_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Facts/FactBase.cs "FactBase"
