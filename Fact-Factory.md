@@ -61,9 +61,23 @@ The factory base [class][b_factory] has several limitations.
 
 **Rules** limit. The *Rules* property must inherit from the [base class][b_rules] of the rule collection. Limiting the rule collection does not allow you to store rules with the same input and output parameters.
 
+### What are the exceptions
+
+Everything is pretty simple here. The factory has only 4 exceptions.
+
+**ArgumentNullException**. Occurs if you did not pass important parameters.
+
+**ArgumentException**. Occurs if the parameters you passed are invalid.
+
+**[FactFactoryException][error_factory]**. This occurs if your actions are not possible in terms of the limitations of the fact factory. Such errors help to detect actions that will lead to malfunctions of the factory before calling the *Derive* method
+
+**[InvalidDeriveOperationException][error_derive_factory]**. The error was created specifically for the *Derive* method. It contains detailed information about the error that occurs when the method works.
+
 [i_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFactFactory.cs "IFactFactory"
 [i_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFact.cs "IFact"
 [b_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactoryBase.cs "FactFactoryBase"
 [b_container]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Entities/FactContainerBase.cs "FactContainerBase"
 [b_rule]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Entities/FactRuleBase.cs "FactRuleBase"
 [b_rules]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Entities/FactRuleCollectionBase.cs "FactRuleCollectionBase"
+[error_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Exceptions/FactFactoryException.cs "FactFactoryException"
+[error_derive_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Exceptions/InvalidDeriveOperationException.cs "InvalidDeriveOperationException"
