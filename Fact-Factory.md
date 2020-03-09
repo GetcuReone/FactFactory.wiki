@@ -339,6 +339,14 @@ public void CalculatingCcostBuyingMovie_2()
 }
 ~~~
 
+### Special facts
+
+Let's tell you about special facts.
+
+**NotContained**. Using this fact, you say: "The fact should not be contained in the container at the time of derive". Its use can be seen [here][not_contained_tests].
+
+**NoDerived**. Using this fact, you say: “Fact cannot be calculated on the basis of available information”. Its use can be seen [here][no_derived_tests].
+
 [i_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFactFactory.cs "IFactFactory"
 [i_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFact.cs "IFact"
 [b_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactoryBase.cs "FactFactoryBase"
@@ -351,3 +359,5 @@ public void CalculatingCcostBuyingMovie_2()
 [factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactory.cs "FactFactory"
 [b_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Facts/FactBase.cs "FactBase"
 [factory_example]: https://github.com/GetcuReone/FactFactory/tree/master/FactFactory/MovieServiceExample "MovieServiceExample"
+[not_contained_tests]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactoryTests/FactFactoryT/NotContainedTests.cs "NotContainedTests"
+[no_derived_tests]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactoryTests/FactFactoryT/NoDerivedTests.cs "NoDerivedTests"
