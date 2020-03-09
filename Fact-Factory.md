@@ -77,6 +77,8 @@ Everything is pretty simple here. The factory has only 4 exceptions.
 
 How to use a fact factory will be easiest to show with an example.
 
+I must say right away that the example code can be found [here][factory_example].
+
 Let's imagine that we have a movie service. Let's imagine that we have a movie service. In our case, we will work only with 3 databases:
 
 - users DB;
@@ -128,29 +130,39 @@ public class Discount
 }
 ~~~
 
-Let's create our database semblance.
+Let's create our database semblance in test class.
 
 ~~~ c#
-List<User> UserDB = new List<User>
-        {
-            new User { Id = 1, Email = "john_cornero@example.com", Name = "John Cornero"},
-            new User { Id = 2, Email = "liza_famez@example.com", Name = "Liza Famez"},
-            new User { Id = 3, Email = "judy_gonzalez@example.com", Name = "Judy Gonzalez"},
-        };
+List<User> UserDB;
 
-List<Movie> MovieDB = new List<Movie>
-        {
-            new Movie { Id = 1, Name = "My Hero Academia: Heroes Rising", Price = 11, },
-            new Movie { Id = 2, Name = "Bad Boys for Life", Price = 12, },
-            new Movie { Id = 3, Name = "Bloodshot", Price = 13, },
-        };
+List<Movie> MovieDB;
 
-List<Discount> DiscountDB = new List<Discount>
-        {
-            new Discount { Id = 1, MovieDiscount = 5, MovieId = 1, UserId = 3 },
-            new Discount { Id = 2, MovieDiscount = 4, MovieId = 2, UserId = 2 },
-            new Discount { Id = 3, MovieDiscount = 3, MovieId = 3, UserId = 1 },
-        };
+List<Discount> DiscountDB;
+
+[TestInitialize]
+public void Initialize()
+{
+    UserDB = new List<User>
+    {
+        new User { Id = 1, Email = "john_cornero@example.com", Name = "John Cornero"},
+        new User { Id = 2, Email = "liza_famez@example.com", Name = "Liza Famez"},
+        new User { Id = 3, Email = "judy_gonzalez@example.com", Name = "Judy Gonzalez"},
+    };
+
+    MovieDB = new List<Movie>
+    {
+        new Movie { Id = 1, Name = "My Hero Academia: Heroes Rising", Cost = 11, },
+        new Movie { Id = 2, Name = "Bad Boys for Life", Cost = 12, },
+        new Movie { Id = 3, Name = "Bloodshot", Cost = 13, },
+    };
+
+    DiscountDB = new List<Discount>
+    {
+        new Discount { Id = 1, MovieDiscount = 5, MovieId = 1, UserId = 3 },
+        new Discount { Id = 2, MovieDiscount = 4, MovieId = 2, UserId = 2 },
+        new Discount { Id = 3, MovieDiscount = 3, MovieId = 3, UserId = 1 },
+    };
+}
 ~~~
 
 Excellent. Our databases are ready. Now let's move on to preparing the fact factory itself. As an implementation, let's take the [default factory][factory], which is already in the library. The first thing we need to do is create the facts that we need. In the [default factory][factory], they should all inherit from the [base class][b_fact] defined in the library. For ease of perception, I will add the word fact to the classes describing the fact.
@@ -217,6 +229,116 @@ public class MoviePurchasePriceFact : FactBase<int>
 }
 ~~~
 
+Now that we have the facts, we need to write calculation rules for them.
+
+~~~ c#
+FactRuleCollection Rules;
+
+[TestInitialize]
+public void Initialize()
+{
+    //... previous code
+
+    Rules = new FactRuleCollection
+    {
+        // If we have a user, then we can find out his email.
+        (UserFact fact) => new UserEmailFact(fact.Value.Email),
+
+        // If we have an email, then we can recognize the user.
+        (UserEmailFact fact) => new UserFact(UserDB.Single(user => user.Email == fact.Value)),
+
+        // If we have a movie ID, you can find a movie.
+        (MovieIdFact fact) => new MovieFact(MovieDB.Single(movie => movie.Id == fact.Value)),
+
+        // If we have a movie, you can find a movie ID.
+        (MovieFact fact) => new MovieIdFact(fact.Value.Id),
+
+        // If we have a user and a movie, then we can add a user discount amount.
+        (UserFact userFact, MovieFact movieFact) =>
+        {
+            int result = 0;
+
+            var dicounts = DiscountDB.Where(dicount => dicount.UserId == userFact.Value.Id && dicount.MovieId == movieFact.Value.Id).ToList();
+
+            if (dicounts != null)
+            {
+                foreach(var dicount in dicounts)
+                {
+                    result += dicount.MovieDiscount;
+                }
+
+                if (result > movieFact.Value.Cost)
+                    result = movieFact.Value.Cost;
+            }
+
+            return new MovieDiscountFact(result);
+        },
+
+        // If we have a movie and a discount size, then we can calculate the cost of the movie.
+        (MovieFact movieFact, MovieDiscountFact movieDiscountFact) => new MoviePurchasePriceFact(movieFact.Value.Cost - movieDiscountFact.Value),
+    };
+}
+~~~
+
+Not much left :) Now we can safely create our fact factory.
+
+~~~ c#
+FactFactory Factory;
+
+[TestInitialize]
+public void Initialize()
+{
+    //... previous code
+
+    Factory = new FactFactory();
+    Factory.Rules.AddRange(Rules);
+}
+~~~
+
+### Using the fact factory
+
+We finally created our fact factory. So let's use it.
+
+~~~ c#
+[TestMethod]
+[Description("Calculate the cost of a 'My Hero Academia: Heroes Rising' movie for a 'Judy Gonzalez' user")]
+public void CalculatingCcostBuyingMovie_1()
+{
+    // We have information about the user's mail and the identifier of the film, what he wants to buy.
+    string email = "judy_gonzalez@example.com";
+    int movieId = 1;
+
+    // Let's tell the factory what we know
+    Factory.Container.Add(new UserEmailFact(email));
+    Factory.Container.Add(new MovieIdFact(movieId));
+
+    // We ask the factory to calculate the cost of buying a movie for our user.
+    int price = Factory.DeriveFact<MoviePurchasePriceFact>().Value;
+
+    // If we look at the database, we will see that for this user the discount on the purchase of this film is 5. The movie itself costs 11.
+    Assert.AreEqual(6, price, "We expected a different purchase price.");
+}
+
+[TestMethod]
+[Description("Calculate the cost of a 'My Hero Academia: Heroes Rising' movie for a 'John Cornero' user")]
+public void CalculatingCcostBuyingMovie_2()
+{
+    // We have information about the user's mail and the identifier of the film, what he wants to buy.
+    string email = "john_cornero@example.com";
+    int movieId = 1;
+
+    // Let's tell the factory what we know
+    Factory.Container.Add(new UserEmailFact(email));
+    Factory.Container.Add(new MovieIdFact(movieId));
+
+    // We ask the factory to calculate the cost of buying a movie for our user.
+    int price = Factory.DeriveFact<MoviePurchasePriceFact>().Value;
+
+    // For this user, the discount for this movie is not configured. Therefore we expect full value.
+    Assert.AreEqual(MovieDB.Single(m => m.Id == movieId).Cost, price, "We expected a different purchase price.");
+}
+~~~
+
 [i_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFactFactory.cs "IFactFactory"
 [i_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFact.cs "IFact"
 [b_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactoryBase.cs "FactFactoryBase"
@@ -228,3 +350,4 @@ public class MoviePurchasePriceFact : FactBase<int>
 [example_project]: https://github.com/GetcuReone/FactFactory/tree/master/FactFactory/MovieServiceExample "MovieServiceExample"
 [factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactory.cs "FactFactory"
 [b_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Facts/FactBase.cs "FactBase"
+[factory_example]: https://github.com/GetcuReone/FactFactory/tree/master/FactFactory/MovieServiceExample "MovieServiceExample"
