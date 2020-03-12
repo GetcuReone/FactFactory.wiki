@@ -32,5 +32,7 @@ I would also like to note that this project is only one of GetcuReone projects.
 ## Related
 
 - [Fact factory][factory]
+- [Versioned fact factory][versioned_factory]
 
 [factory]: Fact-Factory.md "Fact Factory"
+[versioned_factory]: Versioned-Fact-Factory.md "Versioned Fact Factory"
