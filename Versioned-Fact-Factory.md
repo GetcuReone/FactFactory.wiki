@@ -1,7 +1,7 @@
 # Versioned fact factory
 
 A [fact factory][versioned_factory_base] with a version is a fact factory whose functionality has been extended to work with versions.
-It is important to understand that this is not a decision not to change the logic of the base fact factory. This imposes additional restrictions on this logic, so you can work with it in the same way as with the [original factory[factory_base]]. You can also simply install versions as a bonus.
+It is important to understand that this solution does not redefine the basic logic. This imposes additional restrictions on this logic, so you can work with it in the same way as with the [original factory[factory_base]]. You can also simply install versions as a bonus.
 
 ## Why is this done
 
