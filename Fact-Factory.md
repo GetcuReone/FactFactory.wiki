@@ -77,7 +77,7 @@ Everything is pretty simple here. The factory has only 4 exceptions.
 
 How to use a fact factory will be easiest to show with an example.
 
-I must say right away that the example code can be found [here][factory_example].
+I must say right away that the example code can be found [here][example_project].
 
 Let's imagine that we have a movie service. Let's imagine that we have a movie service. In our case, we will work only with 3 databases:
 
