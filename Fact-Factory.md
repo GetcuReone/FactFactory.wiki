@@ -79,7 +79,7 @@ How to use a fact factory will be easiest to show with an example.
 
 I must say right away that the example code can be found [here][example_project].
 
-Let's imagine that we have a movie service. Let's imagine that we have a movie service. In our case, we will work only with 3 databases:
+Let's imagine that we have a movie service. In our case, we will work only with 3 databases:
 
 - users DB;
 
@@ -349,6 +349,7 @@ Let's tell you about special facts.
 
 **NoDerived**. Using this fact, you say: “Fact cannot be calculated on the basis of available information”. Its use can be seen [here][no_derived_tests].
 
+[factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/DefaultFactFactory/FactFactory.Default/FactFactory.cs "FactFactory"
 [i_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFactFactory.cs "IFactFactory"
 [i_fact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/Interfaces/IFact.cs "IFact"
 [b_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/FactFactory/FactFactoryBase.cs "FactFactoryBase"
