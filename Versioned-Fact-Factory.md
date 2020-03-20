@@ -65,7 +65,7 @@ Now when creating rules or querying facts, you can also indicate their versions.
 
 1. Not specifying the version of the rules is the same as saying “*this is the maximum possible version of the rule*”.
 
-2. If the fact was in the container before the start of the method call, then its version is not taken into account and the fact is considered suitable for any rule.
+2. If the fact was not calculated using the rule, then its version will not be taken into account in the calculation and will be considered universal.
 
 These notes can also be customized as desired.
 
