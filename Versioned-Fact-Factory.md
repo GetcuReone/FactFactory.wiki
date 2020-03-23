@@ -13,7 +13,7 @@ When creating the versioned fact factory, I had two goals.
 
 Let's imagine the following situation. We have some kind of product in which we actively use the fact factory tool. We use it and we really like it. This is convenient when you once figured out what and how to calculate, wrote a new rule for the factory, and then it just uses this rule every time. And at this pace we have accumulated dozens of rules.
 
-But no luck, now we need to change the logic of computing one of the rules. If you care about the quality of your product, you should re-test all product components that use this rule. This is where the problems arise. In this situation, one big problem may arise, namely the cost of retesting. And if you're out of luck, then re-testing the product will cost you big financial losses.
+But no luck, now we need to change the logic of computing one of the rules. If you care about the quality of your product, you should re-test all product components that use this rule. This is where the problems arise. In this situation, one big problem may arise, namely the cost of retesting.
 
 Here I propose as a solution to introduce a fact factory with version control. Wow! What if you do not need to change the existing rule, but just write the same thing, but with a larger version? In this case, you can continue to use the old version in those components of the product where the old rule was completely appropriate. And use a higher version, only where necessary.
 
