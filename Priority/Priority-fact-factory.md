@@ -17,7 +17,7 @@ A special fact that contains priority information. Thanks to him, we will find o
 
 - [How to use it?][usage]
 
-[usage]: https://github.com/GetcuReone/FactFactory/wiki/Priority/Priority-fact-factory-usage "Usage"
+[usage]: https://github.com/GetcuReone/FactFactory/wiki/Priority-fact-factory-usage "Usage"
 [i_priorityFact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/PriorityFactFactory/FactFactory.Priority.Interfaces/IPriorityFact.cs "IPriorityFact"
 [p_ingleEntityOperationsFacade]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/PriorityFactFactory/FactFactory.Priority.Facades/SingleEntityOperations/PrioritySingleEntityOperationsFacade.cs "PrioritySingleEntityOperationsFacade"
 [priority_fact_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/PriorityFactFactory/FactFactory.Priority/PriorityFactFactoryBase.cs "PriorityFactFactoryBase"

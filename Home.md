@@ -34,4 +34,4 @@ If we are faced with a situation where several rules are able to calculate a fac
 [basic_elemetns]: https://github.com/GetcuReone/FactFactory/wiki/Basic-elements "Basic elements"
 [categories_of_facts]: https://github.com/GetcuReone/FactFactory/wiki/Categories-of-facts "Categories of facts"
 [error_processing]: https://github.com/GetcuReone/FactFactory/wiki/Error-processing "Error processing"
-[priority_page]: https://github.com/GetcuReone/FactFactory/wiki/Priority/Priority-fact-factory "Priority fact factory"
+[priority_page]: https://github.com/GetcuReone/FactFactory/wiki/Priority-fact-factory "Priority fact factory"
