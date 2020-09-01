@@ -1,38 +1,37 @@
 # Welcome to the FactFactory wiki
 
 Welcome to my Factory of Facts project. In this project, I realized my vision of a fact factory.
+The essence of this project comes down to the implementation of a tool that can do the following:
 
-## Basic concepts
+- remember how to calculate a fact;
+- calculate and return the fact you are asking for based on the knowledge from the previous skill.
 
-### Fact
+## General work algorithm
 
-Some information about something.
-The factory cannot alter the facts in any way. She can only manipulate them.
+1. You fill the container with the facts you have;
+2. You demand the facts that you need;
+3. We define a set of rules to compute the facts you need;
+4. We calculate and give you the facts you requested.
 
-### Rule
+### Priority of rules
 
-A rule is a set of instructions that can calculate a fact.
-A rule may use one or more existing facts for calculation or not use them at all.
+If we are faced with a situation where several rules are able to calculate a fact, then we prioritize as follows:
 
-### Fact factrory
-
-In the framework of the current project, a fact factory is a machine that can receive other facts based on certain facts.
-In fact, a factory cannot somehow alter or create facts. She controls only their movement.
-If we reduce the capabilities of the factory to simple actions, then it can:
-
-- Find out the possibility of calculating a fact by the rule;
-- Perform fact calculation through the rule;
-- Extract computed fact from rule;
-- Return requested facts.
-
-Using these 4 simple steps as a basis, I was able to implement a machine that can calculate a fact for you or say what facts are not enough to calculate it.
-
-I would also like to note that this project is only one of GetcuReone projects.
+- The rule that requires the most facts from the "condition facts" category;
+- The rule that requires the most facts from the "special facts" category;
+- The rule that requires the least number of facts to enter;
+- First rule in the collection of rules.
 
 ## Related
 
-- [Fact factory][factory]
-- [Versioned fact factory][versioned_factory]
+- [Basic elements][basic_elemetns]
+- [Categories of facts][categories_of_facts]
+- [How to use it?][usage]
+- [Error processing][error_processing]
+- [Priority fact factory][priority_page]
 
-[factory]: https://github.com/GetcuReone/FactFactory/wiki/Fact-Factory "Fact Factory"
-[versioned_factory]: https://github.com/GetcuReone/FactFactory/wiki/Versioned-Fact-Factory "Versioned Fact Factory"
+[usage]: https://github.com/GetcuReone/FactFactory/wiki/Usage "Usage"
+[basic_elemetns]: https://github.com/GetcuReone/FactFactory/wiki/Basic-elements "Basic elements"
+[categories_of_facts]: https://github.com/GetcuReone/FactFactory/wiki/Categories-of-facts "Categories of facts"
+[error_processing]: https://github.com/GetcuReone/FactFactory/wiki/Error-processing "Error processing"
+[priority_page]: https://github.com/GetcuReone/FactFactory/wiki/Priority/Priority-fact-factory "Priority fact factory"
