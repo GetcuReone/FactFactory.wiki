@@ -29,9 +29,11 @@ If we are faced with a situation where several rules are able to calculate a fac
 - [How to use it?][usage]
 - [Error processing][error_processing]
 - [Priority fact factory][priority_page]
+- [Versioned fact factory][versioned_page]
 
 [usage]: https://github.com/GetcuReone/FactFactory/wiki/Usage "Usage"
 [basic_elemetns]: https://github.com/GetcuReone/FactFactory/wiki/Basic-elements "Basic elements"
 [categories_of_facts]: https://github.com/GetcuReone/FactFactory/wiki/Categories-of-facts "Categories of facts"
 [error_processing]: https://github.com/GetcuReone/FactFactory/wiki/Error-processing "Error processing"
 [priority_page]: https://github.com/GetcuReone/FactFactory/wiki/Priority-fact-factory "Priority fact factory"
+[versioned_page]: https://github.com/GetcuReone/FactFactory/wiki/Versioned-fact-factory "Versioned fact factory"
