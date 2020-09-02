@@ -21,3 +21,8 @@ A special fact containing priority information. Thanks to him, we will find out 
 [i_versionedFact]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/VersionedFactFactory/FactFactory.Versioned.Interfaces/IVersionFact.cs "IVersionFact"
 [v_ingleEntityOperationsFacade]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/VersionedFactFactory/FactFactory.Versioned.Facades/SingleEntityOperations/VersionedSingleEntityOperationsFacade.cs "VersionedSingleEntityOperationsFacade"
 [versioned_fact_factory]: https://github.com/GetcuReone/FactFactory/blob/master/FactFactory/VersionedFactFactory/FactFactory.Versioned/VersionedFactFactoryBase.cs "VersionedFactFactoryBase"
+
+
+### PS:
+
+The functionality of the priority fact factory is inherited.
