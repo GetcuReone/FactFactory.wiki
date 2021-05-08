@@ -276,6 +276,70 @@ public void CalculatingCostBuyingMovie_2()
 }
 ~~~
 
+# How to use a fact factory asynchronously
+
+The fact factory also supports asynchronous operation.
+
+## Part 1. Add an asynchronous rule
+
+Let's first create a fact that will be calculated asynchronously (for example, any fact can be calculated this way)
+
+~~~ c#
+/// <summary>
+/// The fact stores information about the cost of buying a movie for the user
+/// </summary>
+public class MoviePurchasePriceFactAsync : FactBase<int>
+{
+    public MoviePurchasePriceFactAsync(int value) : base(value)
+    {
+    }
+}
+~~~
+
+Add a rule for asynchronous computation.
+
+~~~ c#
+Rules = new FactRuleCollection
+{
+    //... previous code
+
+    // Let's add a rule to demonstrate asynchronous communication
+    async (MovieFact movieFact, MovieDiscountFact movieDiscountFact) =>
+    {
+        // Simulate work
+        await Task.Delay(200);
+
+        return new MoviePurchasePriceFactAsync(movieFact.Value.Cost - movieDiscountFact.Value);
+    },
+};
+~~~
+
+## Part 2. Extracting the fact
+
+~~~ c#
+[TestMethod]
+[Description("Async calculate the cost of a 'My Hero Academia: Heroes Rising' movie for a 'John Cornero' user.")]
+public async Task CalculatingCostBuyingMovie_WithAsyncRule()
+{
+    // We have information about the user's mail and the identifier of the film, what he wants to buy.
+    string email = "john_cornero@example.com";
+    int movieId = 1;
+
+    // Let's tell the factory what we know
+    var container = new FactContainer
+    {
+        new UserEmailFact(email),
+        new MovieIdFact(movieId),
+    };
+
+    // We ask the factory to calculate the cost of buying a movie for our user.
+    var price = await Factory.DeriveFactAsync<MoviePurchasePriceFactAsync>(container);
+
+    // For this user, the discount for this movie is not configured. Therefore we expect full value.
+    Assert.AreEqual(MovieDB.Single(m => m.Id == movieId).Cost, price, "We expected a different purchase price.");
+}
+~~~
+
 That's all. That's the whole algorithm for using.
 
 [example_project]: https://github.com/GetcuReone/FactFactory/tree/master/FactFactory/MovieServiceExample "MovieServiceExample"
