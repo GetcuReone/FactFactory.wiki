@@ -1,10 +1,8 @@
 # Welcome to the FactFactory wiki
 
-Welcome to my Factory of Facts project. In this project, I realized my vision of a fact factory.
-The essence of this project comes down to the implementation of a tool that can do the following:
+Welcome to my Fact Factory project. In this project, I realized my vision of the fact factory. It is a decision tree building mechanism for information processing.
 
-- remember how to calculate a fact;
-- calculate and return the fact you are asking for based on the knowledge from the previous skill.
+Think of the vertices of the graph as the information you describe, and the edges of the graph as the rules for calculating that information. A fact factory can build a decision tree to calculate one piece of information from another, using your rules to link between your set of information.
 
 ## General work algorithm
 
